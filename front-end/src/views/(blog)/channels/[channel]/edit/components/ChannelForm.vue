@@ -176,6 +176,7 @@ const storageRoot = computed(() => buffer.path?.replace(/\/+$/, '') || 'channel-
             <div class="truncate" :title="storageRoot">{{ storageRoot }}/</div>
             <div class="pl-4 truncate" :title="buffer.index">├── {{ buffer.index }}</div>
             <div class="pl-4 truncate" :title="buffer.content">└── {{ buffer.content }}/</div>
+            <div class="pl-12 truncate">└── content.json</div>
           </div>
           <div v-if="isNew" class="label">
             <span class="label-text-alt">
