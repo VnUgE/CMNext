@@ -31,7 +31,6 @@ tasks:
       # build the cmnext plguin first
       - cmd: echo "Preparing CMNext plugin for first startup"
         silent: true
-      - cmd: cd "{{ .CMNEXT_BACKEND_DIR }}" && task -- --output "{{ .DEV_SERVER_DIR }}/plugins/CMNext"
       # build configuration files on startup
       - task: build-config
       # build frontent libs without the watch flag to init frontend libs
@@ -67,7 +66,10 @@ tasks:
     deps:
       - startup
     cmds:
-      - cmd: cd "{{ .DEV_SERVER_DIR }}" && dotnet webserver/VNLib.WebServer.dll --config config/config.json --verbose
+      - cmd: cd "{{ .DEV_SERVER_DIR }}" &&
+          dotnet webserver/VNLib.WebServer.dll
+          --config config/config.json
+          --verbose
 
   clean:
     cmds:

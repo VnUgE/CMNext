@@ -1,4 +1,4 @@
-version: "0.5"
+version: '0.5'
 
 is_tui_disabled: true
 
@@ -19,15 +19,15 @@ processes:
     command: task startup
     availability:
       exit_on_termination: true
-      restart: "no"
+      restart: 'no'
 
   minio:
     command: minio server ${MINIO_DATA_DIR} --address ${MINIO_ADDRESS}
     environment:
-      - "MINIO_ROOT_USER=${STORAGE_USERNAME}"
-      - "MINIO_ROOT_PASSWORD=${STORAGE_USERNAME}"
+      - 'MINIO_ROOT_USER=${STORAGE_USERNAME}'
+      - 'MINIO_ROOT_PASSWORD=${STORAGE_USERNAME}'
     availability:
-      restart: "always"
+      restart: 'always'
       max_restarts: 5
     readiness_probe:
       http_get:
@@ -41,7 +41,8 @@ processes:
     command: task dev -- -- /p:OutDir={{ .PLUGIN_OUTPUT }}
     working_dir: ${CMNEXT_BACKEND_DIR}
     availability:
-      restart: "always"
+      restart: 'always'
+    ready_log_line: 'Waiting for a file to change before restarting dotnet...'
     depends_on:
       startup:
         condition: process_completed_successfully
@@ -50,13 +51,14 @@ processes:
     command: dotnet webserver/VNLib.WebServer.dll --config config/config.json --input-off --verbose
     working_dir: ${DEV_SERVER_DIR}
     availability:
-      restart: "always"
+      restart: 'always'
       max_restarts: 5
+    ready_log_line: 'CMNext.Admin: Plugin loaded'
     depends_on:
       startup:
         condition: process_completed_successfully
       backend:
-        condition: process_started
+        condition: process_log_ready
       minio:
         condition: process_healthy
 
@@ -65,7 +67,7 @@ processes:
     command: task dev-all --watch
     working_dir: ${CMNEXT_LIB_DIR}
     availability:
-      restart: "always"
+      restart: 'always'
     depends_on:
       startup:
         condition: process_completed_successfully
@@ -75,9 +77,9 @@ processes:
     command: pnpm run dev
     working_dir: ${CMNEXT_FRONTEND_DIR}
     environment:
-      - "VITE_BACKEND_URL=http://127.0.0.1:8089"
+      - 'VITE_BACKEND_URL=http://127.0.0.1:8089'
     availability:
-      restart: "always"
+      restart: 'always'
       max_restarts: 5
     depends_on:
       startup:
@@ -85,4 +87,4 @@ processes:
       frontend-libs:
         condition: process_started
       webserver:
-        condition: process_started
+        condition: process_log_ready
