@@ -22,14 +22,14 @@
    The prose color variables are mapped to DaisyUI theme tokens, so the
    typography adapts to whichever theme is active. */
 .post-editor .jodit-wysiwyg {
-  @apply prose;
+  @apply prose min-h-full;
 }
 
 /* Override prose's fixed light palette with DaisyUI theme tokens so the
    typography adapts to any active theme, and lift the 65ch measure cap so
    the content fills the editor card. */
 .post-editor .jodit-wysiwyg {
-  max-width: none;
+  @apply max-w-none min-h-100!;
 
   --tw-prose-body: var(--color-base-content);
   --tw-prose-headings: var(--color-base-content);
@@ -132,71 +132,69 @@ html:root {
    without needing `!important`: Jodit's stylesheet is bundled after this
    one, so an equal-specificity rule would lose the cascade. */
 html .jodit-dialog__panel {
-  background-color: var(--color-base-100);
+  @apply bg-base-100;
 }
 
 html .jodit-dialog__header-button {
-  color: var(--color-base-content);
+  @apply text-base-content;
 }
 
 /* Text selected inside the editing surface. */
 html .jodit-wysiwyg::selection,
 html .jodit-wysiwyg *::selection {
-  background: var(--color-primary);
-  color: var(--color-primary-content);
+  @apply bg-primary text-primary-content;
 }
 
 /* Form controls inside dialogs. */
 html .jodit .jodit-textarea[disabled],
 html .jodit .jodit-select[disabled],
 html .jodit .jodit-input[disabled] {
-  background-color: var(--color-base-200);
+  @apply bg-base-200;
 }
 
 html .jodit .jodit-input:focus {
-  border-color: var(--color-primary);
+  @apply border-primary;
 }
 
 html .jodit-form button {
-  background: var(--color-base-200);
+  @apply bg-base-200;
 }
 
 /* The HTML source view paints light text on a dark panel. */
 html .jodit-source {
-  background: var(--color-base-200);
+  @apply bg-base-200;
 }
 
 html .jodit-source__mirror {
-  background: var(--color-base-200);
-  color: var(--color-base-content);
+  @apply bg-base-200 text-base-content;
 }
 
 /* About dialog links. */
 html .jodit-about a,
 html .jodit-about a:focus,
 html .jodit-about a:hover {
-  color: var(--color-primary);
+  @apply text-primary;
 }
 
 /* Switches. */
 html .jodit-ui-checkbox_switch_true .jodit-ui-checkbox__switch-slider {
-  background-color: var(--color-base-300);
+  @apply bg-base-300;
 }
 
 html .jodit-ui-checkbox_switch_true .jodit-ui-checkbox__switch-slider::before {
-  background-color: var(--color-base-100);
+  @apply bg-base-100;
 }
 
 html
   .jodit-ui-checkbox_switch_true.jodit-ui-checkbox_checked_true
   .jodit-ui-checkbox__switch-slider {
-  background-color: var(--color-primary);
+  @apply bg-primary;
 }
 
 html
   .jodit-ui-checkbox_switch_true.jodit-ui-checkbox_focused_true
   .jodit-ui-checkbox__switch-slider {
-  box-shadow: 0 0 1px var(--color-primary);
+  @apply shadow-sm shadow-primary;
 }
 
 /* Notices. */
@@ -223,79 +221,71 @@ html .jodit-ui-message_variant_success {
    the theme. `default` and `primary` are what the toolbar and the dialogs
    use, `secondary` covers the file browser. */
 html :is(.jodit-ui-button_variant_default, .jodit-toolbar-button_variant_default) {
-  background-color: var(--color-base-200);
-  color: var(--color-base-content);
+  @apply bg-base-200 text-base-content;
 }
 
 html :is(.jodit-ui-button_variant_default, .jodit-toolbar-button_variant_default) svg {
-  fill: var(--color-base-content);
-  stroke: var(--color-base-content);
+  @apply fill-base-content stroke-base-content;
 }
 
 html
   :is(.jodit-ui-button_variant_default, .jodit-toolbar-button_variant_default):hover:not(
     [disabled]
   ) {
-  background-color: var(--color-base-300);
-  color: var(--color-base-content);
+  @apply bg-base-300 text-base-content;
 }
 
 html
   :is(.jodit-ui-button_variant_default, .jodit-toolbar-button_variant_default):active:not(
     [disabled]
   ) {
-  background-color: var(--color-base-300);
-  color: var(--color-base-content);
+  @apply bg-base-300 text-base-content;
 }
 
 html :is(.jodit-ui-button_variant_primary, .jodit-toolbar-button_variant_primary) {
-  background-color: var(--color-primary);
-  color: var(--color-primary-content);
+  @apply bg-primary text-primary-content;
 }
 
 html :is(.jodit-ui-button_variant_primary, .jodit-toolbar-button_variant_primary) svg {
-  fill: var(--color-primary-content);
-  stroke: var(--color-primary-content);
+  @apply fill-primary-content stroke-primary-content;
 }
 
 html
   :is(.jodit-ui-button_variant_primary, .jodit-toolbar-button_variant_primary):hover:not(
     [disabled]
   ) {
+  @apply text-primary-content;
   background-color: color-mix(in oklab, var(--color-primary) 90%, var(--color-base-content));
-  color: var(--color-primary-content);
 }
 
 html
   :is(.jodit-ui-button_variant_primary, .jodit-toolbar-button_variant_primary):active:not(
     [disabled]
   ) {
+  @apply text-primary-content;
   background-color: color-mix(in oklab, var(--color-primary) 80%, var(--color-base-content));
-  color: var(--color-primary-content);
 }
 
 html :is(.jodit-ui-button_variant_secondary, .jodit-toolbar-button_variant_secondary) {
-  background-color: var(--color-secondary);
-  color: var(--color-secondary-content);
+  @apply bg-secondary text-secondary-content;
 }
 
 html :is(.jodit-ui-button_variant_secondary, .jodit-toolbar-button_variant_secondary) svg {
-  fill: var(--color-secondary-content);
-  stroke: var(--color-secondary-content);
+  @apply fill-secondary-content stroke-secondary-content;
 }
 
 html
   :is(.jodit-ui-button_variant_secondary, .jodit-toolbar-button_variant_secondary):hover:not(
     [disabled]
   ) {
+  @apply text-secondary-content;
   background-color: color-mix(in oklab, var(--color-secondary) 90%, var(--color-base-content));
-  color: var(--color-secondary-content);
 }
 
 html
   :is(.jodit-ui-button_variant_secondary, .jodit-toolbar-button_variant_secondary):active:not(
     [disabled]
   ) {
+  @apply text-secondary-content;
   background-color: color-mix(in oklab, var(--color-secondary) 80%, var(--color-base-content));
-  color: var(--color-secondary-content);
 }
