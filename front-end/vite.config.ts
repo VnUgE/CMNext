@@ -21,7 +21,7 @@ import { realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 //Pages setup
-import VueRouter from 'unplugin-vue-router/vite';
+import VueRouter from 'vue-router/vite';
 
 // https://vitejs.dev/config/
 export default defineConfig(() => {
@@ -68,6 +68,7 @@ export default defineConfig(() => {
         exclude: ['**/components/**'],
         logs: true,
         importMode: 'async',
+        dts: 'typed-router.d.ts',
       }),
       vue(),
       tailwindcss(),
